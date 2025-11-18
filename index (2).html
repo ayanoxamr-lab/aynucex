@@ -2151,6 +2151,11 @@
 
   <script>
     // ==============================
+    // NEW: API BASE URL
+    // ==============================
+    const API_BASE_URL = "https://price.orcaamr.com";
+    
+    // ==============================
     // BASIC STATE
     // ==============================
     const state = {
@@ -2347,7 +2352,7 @@
       const m = state.selectedMarket;
       if (!m) return;
       try {
-        const res = await fetch(`/cex/best?pair=${encodeURIComponent(m.pair)}`);
+        const res = await fetch(`${API_BASE_URL}/cex/best?pair=${encodeURIComponent(m.pair)}`);
         if (!res.ok) return;
         const data = await res.json(); // {bid, ask}
         if (typeof data.bid === "number" && typeof data.ask === "number") {
@@ -2374,7 +2379,7 @@
       const m = state.selectedMarket;
       if (!m) return;
       try {
-        const res = await fetch(`/cex/depth?pair=${encodeURIComponent(m.pair)}`);
+        const res = await fetch(`${API_BASE_URL}/cex/depth?pair=${encodeURIComponent(m.pair)}`);
         if (!res.ok) return;
         const data = await res.json();
         // C++ depth_to_json: {buys:[{price,qty},...], sells:[{price,qty},...], timestamp:...}
@@ -2400,7 +2405,7 @@
       const m = state.selectedMarket;
       if (!m) return;
       try {
-        const res = await fetch(`/cex/trades?pair=${encodeURIComponent(m.pair)}`);
+        const res = await fetch(`${API_BASE_URL}/cex/trades?pair=${encodeURIComponent(m.pair)}`);
         if (!res.ok) return;
         const data = await res.json();
         const raw = data.trades || [];
@@ -3164,7 +3169,7 @@
 
 
       try {
-        const res = await fetch("/cex/place", {
+        const res = await fetch(`${API_BASE_URL}/cex/place`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(orderEnvelope)
@@ -4099,6 +4104,7 @@
     window.addEventListener("load", init);
   </script>
 
+  <!-- REMOVED: Second script block for wallet page -->
 
 </body>
 </html>
